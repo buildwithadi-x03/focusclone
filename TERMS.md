@@ -13,6 +13,7 @@ The bot provides:
 - Fun commands (emotes, dice, picks and similar), which store no user data.
 - `/help`, which shows every command the bot has.
 - Owner-managed no-prefix access: the bot owner, and users the owner grants it to for a set duration, may run commands by typing the command name with no prefix at all. Grants are managed with the owner-only `/noprefix` command and expire automatically.
+- Antinuke protection: an opt-in per-server guard that watches moderation audit events (bans, kicks, channel and role changes, webhook creation, bot adds) and punishes members who cross configured thresholds inside a short window. Server admins control it with `/antinuke` (enable, disable, status, whitelist, log channel, punishment).
 
 The bot previously offered server-clone and template commands; those features were removed on December 9, 2026, and are no longer part of the service.
 

@@ -13,6 +13,7 @@ The bot only receives data through the Discord API, only when someone runs one o
 - **Recent messages (purge only).** `/purge` reads recent messages in the current channel in order to select which ones to delete. Message content is used for that operation only and is not stored by the bot.
 - **Command messages.** Messages beginning with the `&` prefix are processed as commands. The bot owner, and users the owner has granted no-prefix access to (see below), can also run commands by typing the command name without any prefix; for those users, plain messages beginning with a command name are processed the same way. Other members' plain messages are not acted on or stored.
 - **No-prefix grants.** When the bot owner grants no-prefix access with `/noprefix grant`, the bot stores that user's ID, the granting owner's ID, the grant time, and its expiry (or that it is permanent) in a local JSON file on the hosting machine. Grants expire automatically at their stated time and can be removed early with `/noprefix revoke`.
+- **Antinuke settings and audit events.** Servers can enable antinuke protection with `/antinuke`. The bot then stores that server's settings (enabled or not, punishment choice, thresholds, log channel ID, and whitelisted user/role IDs) in a local JSON file. While enabled, the bot watches moderation events (bans, kicks, channel/role changes, webhook creation, bot adds), reads the matching audit-log entry to identify who performed the action, and counts repeated actions inside a short window. Event details are kept in memory only for that counting window; only the settings above are stored on disk.
 - **Account and server details for info commands.** `/userinfo`, `/serverinfo` and `/avatar` read the Discord profile and server information needed to answer, and display it back in the reply. It is not stored.
 
 The bot does not collect passwords, payment information, precise location, contacts, or personal data unrelated to running its commands. It does not read message content outside of the operations described above.
@@ -33,6 +34,7 @@ Warning records and no-prefix grants are stored as plain JSON files on the opera
 
 - A warning record is kept until it is removed with `/delwarn`, cleared with `/clearwarnings`, or the host removes its data file.
 - A no-prefix grant is kept until its expiry time passes or it is removed with `/noprefix revoke`. Owners' built-in access is not a stored grant.
+- Antinuke settings are kept until the server disables the feature and asks for deletion, or the host removes its data file. Short-window action counters exist only in memory and reset on restart.
 - Removing the bot from a server stops all further processing for that server. Stored warning records for that server can be deleted on request using the contact below.
 - The bot previously offered server-clone and template commands; those features were removed on December 9, 2026, and the bot no longer reads server structures or saved templates. Template files saved by the old feature may still exist on the operator's host; they are no longer accessed by the bot and can be deleted on request.
 
