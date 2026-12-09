@@ -11,6 +11,8 @@ The bot only receives data through the Discord API, only when someone runs one o
 - **Moderation records.** When `/warn` is used, the bot stores a warning record containing the server ID, the warned member's user ID, a sequential warning number, the reason given, the ID of the moderator who issued it, and the time it was issued. Warning records are stored in a local JSON file on the hosting machine. The bot also DMs the warned member the warning reason through Discord.
 - **Command inputs.** Options supplied to a command (for example a target member, a channel, a duration, or an announcement message) are processed to carry out that command. Announcement text is posted into the channel the command user chose.
 - **Recent messages (purge only).** `/purge` reads recent messages in the current channel in order to select which ones to delete. Message content is used for that operation only and is not stored by the bot.
+- **Command messages.** Messages beginning with the `&` prefix are processed as commands. The bot owner, and users the owner has granted no-prefix access to (see below), can also run commands by typing the command name without any prefix; for those users, plain messages beginning with a command name are processed the same way. Other members' plain messages are not acted on or stored.
+- **No-prefix grants.** When the bot owner grants no-prefix access with `/noprefix grant`, the bot stores that user's ID, the granting owner's ID, the grant time, and its expiry (or that it is permanent) in a local JSON file on the hosting machine. Grants expire automatically at their stated time and can be removed early with `/noprefix revoke`.
 - **Account and server details for info commands.** `/userinfo`, `/serverinfo` and `/avatar` read the Discord profile and server information needed to answer, and display it back in the reply. It is not stored.
 
 The bot does not collect passwords, payment information, precise location, contacts, or personal data unrelated to running its commands. It does not read message content outside of the operations described above.
@@ -25,17 +27,18 @@ We do not sell personal data, and we do not share stored data with third parties
 
 ## Storage and security
 
-Warning records are stored as a plain JSON file on the operator's hosting machine. The bot token is kept in a local `.env` file and is never published. Access to the hosting machine filesystem is limited to the operator.
+Warning records and no-prefix grants are stored as plain JSON files on the operator's hosting machine. The bot token is kept in a local `.env` file and is never published. Access to the hosting machine filesystem is limited to the operator.
 
 ## Retention and deletion
 
 - A warning record is kept until it is removed with `/delwarn`, cleared with `/clearwarnings`, or the host removes its data file.
+- A no-prefix grant is kept until its expiry time passes or it is removed with `/noprefix revoke`. Owners' built-in access is not a stored grant.
 - Removing the bot from a server stops all further processing for that server. Stored warning records for that server can be deleted on request using the contact below.
 - The bot previously offered server-clone and template commands; those features were removed on December 9, 2026, and the bot no longer reads server structures or saved templates. Template files saved by the old feature may still exist on the operator's host; they are no longer accessed by the bot and can be deleted on request.
 
 ## Your choices
 
-Server administrators control stored warning data through the bot's own commands: `/delwarn` removes one warning record and `/clearwarnings` removes all of a member's. For anything else, contact the bot owner on Discord (**adi.frv**) and we will delete the relevant stored data.
+Server administrators control stored warning data through the bot's own commands: `/delwarn` removes one warning record and `/clearwarnings` removes all of a member's. No-prefix grants are controlled by the bot owner through `/noprefix grant|revoke|list`. For anything else, contact the bot owner on Discord (**adi.frv**) and we will delete the relevant stored data.
 
 ## Children
 
